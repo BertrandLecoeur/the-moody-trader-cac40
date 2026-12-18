@@ -110,13 +110,13 @@ st.markdown("""
 <style>
 :root { color-scheme: dark; }
 .stApp {background:radial-gradient(ellipse at 82% -8%,rgba(35,91,93,.22),transparent 34rem),#0b1116;color:#e8eef0}
-.block-container{max-width:1380px;padding-top:1.1rem;padding-bottom:2.7rem}
+.block-container{max-width:1380px;padding-top:3.6rem;padding-bottom:2.7rem}
 [data-testid="stHeader"]{background:rgba(11,17,22,.92)}
 h1,h2,h3,h4{color:#f0f3f2;letter-spacing:-.025em} p,li{color:#c1ccd1} hr{border-color:#25343d}
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:3px 1px 18px;border-bottom:1px solid #26343c;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:11px}
 .brand-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#e2a53c,#f0c46b);color:#131a1c;font-weight:900;letter-spacing:-.08em;font-size:15px}
-.brand-text strong{display:block;color:#f2f3ef;font-size:15px;letter-spacing:.13em}
+.brand-text strong{display:block;color:#f2f3ef!important;opacity:1;font-size:15px;letter-spacing:.13em}
 .brand-text span{display:block;color:#7e929c;font-size:10px;letter-spacing:.16em;margin-top:3px}
 .data-badge{border:1px solid #33444c;background:#101a20;color:#b8c5c9;border-radius:99px;padding:8px 12px;font-size:10px;letter-spacing:.11em}
 .data-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#dfa63f;margin-right:8px}
@@ -364,7 +364,7 @@ def model_sandbox(d, results, predictions):
     a,b,c=st.columns(3)
     feature_name=a.selectbox("Feature set",FEATURE_ORDER,format_func=feature_display,key="lab_set")
     choices=results.loc[results.jeu_variables.eq(feature_name)&results.modele.isin(MODELS)]
-    model_name=b.selectbox("Model",choices.modele.tolist(),format_func=model_display,key="lab_model")
+    model_name=b.selectbox("Model",choices.modele.tolist(),index=choices.modele.tolist().index("Forêt aléatoire"),format_func=model_display,key="lab_model")
     features=FEATURE_SETS[feature_name]
     candidates=d.loc[d.cac_session_date.dt.year.between(2021,2025)].dropna(subset=features+[TARGET])
     if candidates.empty: st.error("No complete sessions for this feature set in the test period."); return
